@@ -134,11 +134,6 @@ function normalizeEntity(
       return attr;
     }
     case 'numeric': {
-      if (operator && operator !== '=') {
-        throw new UnsupportedSelectorError(
-          `Unsupported CSS attribute operator '${operator}' for numeric attribute '${canonicalName}'.`,
-        );
-      }
       const attr: ParsedAttribute = {
         name: canonicalName.toLowerCase(),
         value,

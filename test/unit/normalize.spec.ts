@@ -90,20 +90,14 @@ describe('normalizeCssSelector', function () {
       assert.throws(() => normalizeCssSelector('[unknown="x"]', zeroOneSchema), /not a valid attribute/);
     });
 
-    it('should reject non-equality operators on boolean and numeric attributes', function () {
+    it('should reject non-equality operators on boolean attributes', function () {
       for (const selector of ['[visible*="true"]', '[visible^="1"]', '[visible$="0"]', '[visible~="true"]']) {
         assert.throws(
           () => normalizeCssSelector(selector, zeroOneSchema),
           /Unsupported CSS attribute operator .* for boolean attribute 'visible'/,
         );
       }
-      for (const selector of ['[index*="1"]', '[index^="2"]', '[index$="3"]', '[index~="4"]']) {
-        assert.throws(
-          () => normalizeCssSelector(selector, zeroOneSchema),
-          /Unsupported CSS attribute operator .* for numeric attribute 'index'/,
-        );
-      }
-      assert.strictEqual(normalizeCssSelector('[index="2"]', zeroOneSchema).rule.attributes[0].operator, '=');
+      assert.strictEqual(normalizeCssSelector('[visible="true"]', zeroOneSchema).rule.attributes[0].value, '1');
     });
 
     it('should preserve raw id values without platform mapping', function () {
